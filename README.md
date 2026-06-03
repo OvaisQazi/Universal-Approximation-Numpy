@@ -15,27 +15,15 @@ From-scratch implementation of the Universal Approximation Theorem using a singl
 
 ### Piecewise Step Function
 
-\[
-f_1(x)=
-\begin{cases}
-1, & -1 \le x \le 0\\
--1, & 0 < x \le \frac13\\
-1, & \frac13 < x \le \frac12\\
--1, & \frac12 < x \le 1
-\end{cases}
-\]
+$$f_1(x) = \chi_{[-1,0]}(x) - \chi_{(0,\frac{1}{3}]}(x) + \chi_{(\frac{1}{3},\frac{1}{2}]}(x) - \chi_{(\frac{1}{2},1]}(x)$$
 
 ### Smooth Function
 
-\[
-f_2(x)=\sin(4x)
-\]
+$$f_2(x) = \sin(4x)$$
 
 ## Network
 
-\[
-g_M(x) = c_0 + \sum_{i=1}^{M} c_i \tanh(a_i x + b_i)
-\]
+$$\ell_{(c_0,c_1,b1,a_1)}(x, y) = \left(y - \left(c_0 + c_1 \tanh(b_1 + a_1 x)\right)\right)^2$$
 
 where \(M\) is the number of hidden neurons.
 
